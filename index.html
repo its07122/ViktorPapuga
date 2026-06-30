@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Папужки Віктора — маленькі папуги домашнього розведення, Дніпро</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#eaf6fb;
+    --sky-deep:#3aa6c9;
+    --leaf:#5fa777;
+    --leaf-deep:#2f7a4f;
+    --sun:#ffc94a;
+    --sun-deep:#f2a324;
+    --coral:#ff8a5b;
+    --ink:#274c43;
+    --cream:#fffaf0;
+    --white:#ffffff;
+    --shadow: 0 10px 30px rgba(39,76,67,0.12);
+    --radius: 22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Nunito',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    overflow-x:hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1,h2,h3,.brand,.btn,.nav-link{font-family:'Fredoka',sans-serif;}
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  .container{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 20px;
+  }
+  section{padding:64px 0;position:relative;}
+  .eyebrow{
+    display:inline-block;
+    font-weight:700;
+    color:var(--leaf-deep);
+    background:rgba(95,167,119,0.12);
+    padding:6px 16px;
+    border-radius:50px;
+    font-size:0.85rem;
+    letter-spacing:.03em;
+    margin-bottom:14px;
+  }
+  h2{
+    font-size:clamp(1.7rem,4.5vw,2.6rem);
+    font-weight:600;
+    margin-bottom:14px;
+    color:var(--leaf-deep);
+  }
+  .section-sub{
+    font-size:1.05rem;
+    color:#4d6f64;
+    max-width:600px;
+    margin-bottom:36px;
+    line-height:1.6;
+  }
+
+  /* feather divider signature element */
+  .feather-divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin:0 auto 6px;
+    width:fit-content;
+  }
+  .feather-divider svg{width:34px;height:34px;}
+
+  /* HEADER */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,250,240,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(95,167,119,0.15);
+  }
+  .nav-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 0;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:1.3rem;
+    font-weight:700;
+    color:var(--leaf-deep);
+  }
+  .brand-emoji{
+    font-size:1.6rem;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1));
+  }
+  nav.desktop-nav{
+    display:flex;
+    gap:30px;
+  }
+  .nav-link{
+    font-weight:500;
+    font-size:0.98rem;
+    color:var(--ink);
+    position:relative;
+    padding:4px 0;
+    transition:color .2s;
+  }
+  .nav-link:hover{color:var(--leaf-deep);}
+  .nav-link::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:-2px;
+    width:0%;height:2px;
+    background:var(--sun-deep);
+    transition:width .25s;
+  }
+  .nav-link:hover::after{width:100%;}
+
+  .header-actions{display:flex;align-items:center;gap:16px;}
+  .phone-link{
+    font-weight:700;
+    color:var(--leaf-deep);
+    font-size:1rem;
+    white-space:nowrap;
+  }
+  .hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:8px;
+  }
+  .hamburger span{
+    width:26px;height:3px;
+    background:var(--leaf-deep);
+    border-radius:3px;
+    transition:.3s;
+  }
+  .hamburger.active span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+  .hamburger.active span:nth-child(2){opacity:0;}
+  .hamburger.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+  .mobile-nav{
+    display:none;
+    flex-direction:column;
+    background:var(--white);
+    border-top:1px solid rgba(95,167,119,0.15);
+    overflow:hidden;
+    max-height:0;
+    transition:max-height .35s ease;
+  }
+  .mobile-nav.open{max-height:420px;}
+  .mobile-nav a{
+    padding:16px 20px;
+    border-bottom:1px solid rgba(0,0,0,0.05);
+    font-weight:600;
+    font-size:1.05rem;
+  }
+  .mobile-nav .phone-link{padding:18px 20px;color:var(--coral);}
+
+  /* HERO */
+  .hero{
+    background:
+      radial-gradient(circle at 85% 15%, rgba(255,201,74,0.35), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(95,167,119,0.25), transparent 50%),
+      var(--sky);
+    padding:70px 0 80px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-40px;left:0;right:0;
+    height:80px;
+    background:var(--cream);
+    border-radius:50% 50% 0 0 / 100% 100% 0 0;
+    transform:scaleX(1.4);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero-tag{
+    display:inline-block;
+    background:var(--white);
+    color:var(--coral);
+    font-weight:700;
+    padding:8px 18px;
+    border-radius:50px;
+    font-size:0.9rem;
+    box-shadow:var(--shadow);
+    margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem,5.5vw,3.4rem);
+    line-height:1.12;
+    font-weight:700;
+    color:var(--leaf-deep);
+    margin-bottom:18px;
+  }
+  .hero h1 span{color:var(--coral);}
+  .hero p{
+    font-size:1.15rem;
+    color:#3d5c52;
+    max-width:480px;
+    margin-bottom:30px;
+    line-height:1.65;
+  }
+  .hero-cta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-weight:600;
+    font-size:1.02rem;
+    padding:16px 30px;
+    border-radius:50px;
+    border:none;
+    cursor:pointer;
+    transition:transform .2s, box-shadow .2s;
+    min-height:52px;
+  }
+  .btn-primary{
+    background:var(--coral);
+    color:var(--white);
+    box-shadow:0 10px 24px rgba(255,138,91,0.4);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(255,138,91,0.5);}
+  .btn-outline{
+    background:var(--white);
+    color:var(--leaf-deep);
+    border:2px solid var(--leaf);
+  }
+  .btn-outline:hover{background:var(--leaf);color:var(--white);}
+  .hero-stats{
+    display:flex;
+    gap:30px;
+    margin-top:38px;
+    flex-wrap:wrap;
+  }
+  .hero-stat strong{
+    display:block;
+    font-size:1.7rem;
+    color:var(--leaf-deep);
+    font-family:'Fredoka',sans-serif;
+  }
+  .hero-stat span{font-size:0.88rem;color:#5c7a70;}
+
+  .hero-visual{
+    position:relative;
+    display:flex;
+    justify-content:center;
+  }
+  .hero-photo-card{
+    width:100%;
+    max-width:420px;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(39,76,67,0.25);
+    transform:rotate(2deg);
+    border:6px solid var(--white);
+  }
+  .hero-photo-card img{width:100%;height:420px;object-fit:cover;}
+  .float-badge{
+    position:absolute;
+    background:var(--white);
+    border-radius:16px;
+    padding:12px 16px;
+    box-shadow:var(--shadow);
+    font-weight:700;
+    font-size:0.9rem;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    animation:floaty 3.5s ease-in-out infinite;
+  }
+  .float-badge.b1{top:-10px;left:-10px;color:var(--leaf-deep);}
+  .float-badge.b2{bottom:10px;right:-16px;color:var(--coral);animation-delay:1.2s;}
+  @keyframes floaty{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+  }
+  @media(prefers-reduced-motion:reduce){.float-badge{animation:none;}}
+
+  /* ABOUT */
+  .about{
+    background:var(--cream);
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:50px;
+    align-items:center;
+  }
+  .about-photo{
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .about-photo img{width:100%;height:380px;object-fit:cover;}
+  .about-quote{
+    background:var(--white);
+    border-left:4px solid var(--sun-deep);
+    border-radius:14px;
+    padding:20px 24px;
+    margin-top:24px;
+    font-style:italic;
+    color:#4d6f64;
+    box-shadow:var(--shadow);
+  }
+  .about-quote b{color:var(--leaf-deep);font-style:normal;}
+
+  /* CATALOG */
+  .catalog{
+    background:linear-gradient(180deg, var(--cream) 0%, #f4fbf6 100%);
+  }
+  .catalog-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .parrot-card{
+    background:var(--white);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:transform .25s, box-shadow .25s;
+    display:flex;
+    flex-direction:column;
+  }
+  .parrot-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(39,76,67,0.18);}
+  .parrot-img-wrap{position:relative;overflow:hidden;}
+  .parrot-img-wrap img{width:100%;height:230px;object-fit:cover;transition:transform .4s;}
+  .parrot-card:hover .parrot-img-wrap img{transform:scale(1.06);}
+  .parrot-badge{
+    position:absolute;top:14px;left:14px;
+    background:var(--sun);
+    color:var(--ink);
+    font-weight:700;
+    font-size:0.78rem;
+    padding:5px 12px;
+    border-radius:50px;
+  }
+  .parrot-info{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1;}
+  .parrot-info h3{font-size:1.15rem;font-weight:600;color:var(--leaf-deep);}
+  .parrot-breed{font-size:0.88rem;color:#6b8a7f;margin-bottom:8px;}
+  .parrot-price{
+    font-size:1.3rem;
+    font-weight:800;
+    color:var(--coral);
+    font-family:'Fredoka',sans-serif;
+    margin:6px 0 14px;
+  }
+  .parrot-price span{font-size:0.85rem;color:#8a9c95;font-weight:600;}
+  .btn-card{
+    background:var(--leaf);
+    color:var(--white);
+    border:none;
+    border-radius:50px;
+    padding:13px;
+    font-weight:600;
+    font-family:'Fredoka',sans-serif;
+    font-size:0.97rem;
+    cursor:pointer;
+    transition:background .2s, transform .15s;
+    width:100%;
+  }
+  .btn-card:hover{background:var(--leaf-deep);transform:scale(1.02);}
+  .catalog-more{
+    text-align:center;
+    margin-top:42px;
+  }
+
+  /* ACCESSORIES */
+  .accessories{background:var(--cream);}
+  .acc-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+  }
+  .acc-card{
+    background:var(--white);
+    border-radius:18px;
+    padding:24px 20px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    transition:transform .25s;
+  }
+  .acc-card:hover{transform:translateY(-5px);}
+  .acc-icon-wrap{
+    width:100%;
+    height:140px;
+    border-radius:14px;
+    overflow:hidden;
+    margin-bottom:16px;
+  }
+  .acc-icon-wrap img{width:100%;height:100%;object-fit:cover;}
+  .acc-card h3{font-size:1.02rem;font-weight:600;color:var(--leaf-deep);margin-bottom:6px;}
+  .acc-card p{font-size:0.88rem;color:#6b8a7f;margin-bottom:12px;}
+  .acc-price{font-weight:800;color:var(--coral);font-family:'Fredoka',sans-serif;font-size:1.1rem;}
+
+  /* DELIVERY */
+  .delivery{
+    background:linear-gradient(135deg, var(--leaf-deep), var(--leaf) 60%, var(--sky-deep));
+    color:var(--white);
+  }
+  .delivery .eyebrow{background:rgba(255,255,255,0.18);color:var(--white);}
+  .delivery h2{color:var(--white);}
+  .delivery .section-sub{color:rgba(255,255,255,0.85);}
+  .delivery-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:26px;
+  }
+  .delivery-card{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:var(--radius);
+    padding:30px 28px;
+    backdrop-filter:blur(4px);
+  }
+  .delivery-card .icon-circle{
+    width:56px;height:56px;
+    border-radius:50%;
+    background:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.6rem;
+    margin-bottom:18px;
+  }
+  .delivery-card h3{font-size:1.25rem;font-weight:600;margin-bottom:10px;}
+  .delivery-card p{line-height:1.6;color:rgba(255,255,255,0.9);font-size:0.98rem;}
+  .delivery-card .price-tag{
+    display:inline-block;
+    margin-top:14px;
+    background:var(--sun);
+    color:var(--ink);
+    font-weight:800;
+    padding:8px 18px;
+    border-radius:50px;
+    font-family:'Fredoka',sans-serif;
+  }
+  .delivery-card address{font-style:normal;font-weight:700;margin-top:12px;display:block;}
+
+  /* CONTACT STRIP before footer */
+  .cta-strip{
+    background:var(--sun);
+    text-align:center;
+    padding:56px 20px;
+  }
+  .cta-strip h2{color:var(--ink);}
+  .cta-strip .section-sub{margin:0 auto 28px;color:#6b5510;}
+
+  /* FOOTER */
+  footer{
+    background:var(--ink);
+    color:rgba(255,255,255,0.85);
+    padding:50px 0 24px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    gap:36px;
+    margin-bottom:36px;
+  }
+  .footer-brand{
+    font-family:'Fredoka',sans-serif;
+    font-size:1.3rem;
+    font-weight:700;
+    color:var(--white);
+    margin-bottom:12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  footer p, footer li{font-size:0.92rem;line-height:1.8;color:rgba(255,255,255,0.7);}
+  footer h4{
+    color:var(--white);
+    font-family:'Fredoka',sans-serif;
+    font-size:1.02rem;
+    margin-bottom:14px;
+    font-weight:500;
+  }
+  footer a:hover{color:var(--sun);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.12);
+    padding-top:20px;
+    text-align:center;
+    font-size:0.82rem;
+    color:rgba(255,255,255,0.45);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1;}
+    .hero-photo-card{max-width:340px;margin:0 auto;}
+    .hero-photo-card img{height:300px;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-photo img{height:300px;}
+    .catalog-grid{grid-template-columns:repeat(2,1fr);}
+    .acc-grid{grid-template-columns:repeat(2,1fr);}
+    .delivery-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+
+  @media (max-width:760px){
+    nav.desktop-nav{display:none;}
+    .hamburger{display:flex;}
+    .mobile-nav{display:flex;}
+    .header-actions .phone-link{display:none;}
+    section{padding:48px 0;}
+    .hero{padding:40px 0 60px;}
+    .hero-stats{gap:22px;}
+    .catalog-grid{grid-template-columns:1fr;}
+    .acc-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:28px;}
+    .btn{width:100%;}
+    .hero-cta-row{flex-direction:column;align-items:stretch;}
+    .float-badge{font-size:0.78rem;padding:9px 12px;}
+  }
+
+  @media (max-width:420px){
+    .acc-grid{grid-template-columns:1fr;}
+    h2{font-size:1.5rem;}
+    .hero h1{font-size:1.85rem;}
+  }
+
+  /* focus visibility for accessibility */
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--sky-deep);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="#top" class="brand"><span class="brand-emoji">🦜</span> Папужки Віктора</a>
+    <nav class="desktop-nav">
+      <a class="nav-link" href="#about">Про нас</a>
+      <a class="nav-link" href="#catalog">Каталог</a>
+      <a class="nav-link" href="#shop">Товари</a>
+      <a class="nav-link" href="#delivery">Доставка</a>
+      <a class="nav-link" href="#footer">Контакти</a>
+    </nav>
+    <div class="header-actions">
+      <a class="phone-link" href="tel:+380668656681">+380 (66) 865 66 81</a>
+      <button class="hamburger" id="hamburger" aria-label="Відкрити меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#about">Про нас</a>
+    <a href="#catalog">Каталог</a>
+    <a href="#shop">Товари</a>
+    <a href="#delivery">Доставка</a>
+    <a href="#footer">Контакти</a>
+    <a class="phone-link" href="tel:+380668656681">📞 +380 (66) 865 66 81</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="hero-tag">🌿 Ферма у Дніпрі, заснована з любов'ю</span>
+      <h1>Маленькі папужки, <span>великі обійми</span> для вашої родини</h1>
+      <p>Віктор — фермер, який багато років з любов'ю розводив папужок у рідному Покровському, а через війну переїхав до Дніпра, де продовжує улюблену справу. Зараз на фермі підростають близько <strong>400 хвилястих папужок та нерозлучників</strong>, готових знайти свій дім.</p>
+      <div class="hero-cta-row">
+        <a href="#catalog" class="btn btn-primary">Обрати папужку 🐤</a>
+        <a href="tel:+380668656681" class="btn btn-outline">Подзвонити Віктору</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>400+</strong><span>папужок на фермі</span></div>
+        <div class="hero-stat"><strong>200 ₴</strong><span>доставка по Дніпру</span></div>
+        <div class="hero-stat"><strong>100%</strong><span>домашнє розведення</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-photo-card">
+        <img src="https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=600&q=80" alt="Маленька яскрава папужка хвилястий папугай">
+      </div>
+      <div class="float-badge b1">😍 Улюбленці родини</div>
+      <div class="float-badge b2">🌟 Здорові та доглянуті</div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-photo">
+      <img src="https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=700&q=80" alt="Папужки на фермі Віктора">
+    </div>
+    <div class="about-content">
+      <span class="eyebrow">Наша історія</span>
+      <h2>Віктор і його пташина родина</h2>
+      <p class="section-sub" style="margin-bottom:8px;">Шлях, який не зламав любов до справи — а лише змусив почати її заново на новому місці.</p>
+      <p style="line-height:1.7;color:#4d6f64;margin-bottom:14px;">Багато років родина Віктора розводила папужок у рідному смт Покровське на Дніпропетровщині. Там, серед затишних подвір'їв, і народилась ця справа — з любові до маленьких пташок і бажання дарувати людям тепло. Та війна прийшла і в ці краї: росіяни авіабомбами, дронами та обстрілами руйнують Покровське, і Віктору з родиною довелось залишити рідну домівку та переїхати до Дніпра.</p>
+      <p style="line-height:1.7;color:#4d6f64;">Попри всі труднощі, Віктор не залишив улюблену справу. Сьогодні ферма продовжує жити вже на новому місці — у Дніпрі, де підростають близько 400 хвилястих папужок та нерозлучників. Кожна пташка отримує той самий догляд, тепло і увагу, які Віктор вкладав у свою справу завжди.</p>
+      <div class="about-quote">
+        «Ми втратили дім, але не втратили справу і не втратили любов до наших пташок. Тепер вони чекають на нових господарів вже тут, у Дніпрі» — <b>Віктор, засновник ферми</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="container">
+    <span class="eyebrow">Онлайн-каталог</span>
+    <h2>Оберіть свою папужку просто зараз</h2>
+    <p class="section-sub">Ось декілька наших мешканців, які вже чекають на нового господаря. У нас ви знайдете хвилястих папужок та нерозлучників — повний каталог із фото та відео по запиту, просто зателефонуйте Віктору.</p>
+
+    <div class="catalog-grid">
+      <div class="parrot-card">
+        <div class="parrot-img-wrap">
+          <img src="https://images.unsplash.com/photo-1518912767235-21e4b4d52489?w=500&q=80" alt="Жовта хвиляста папужка">
+          <span class="parrot-badge">Дівчинка</span>
+        </div>
+        <div class="parrot-info">
+          <h3>Сонечко</h3>
+          <p class="parrot-breed">Хвилястий папужка, жовтий окрас</p>
+          <div class="parrot-price">850 ₴ <span>/ малятко</span></div>
+          <button class="btn-card" onclick="alert('Дякуємо! Зателефонуйте Віктору: +380 (66) 865 66 81, щоб забронювати Сонечко 🐤')">Обрати цю папужку</button>
+        </div>
+      </div>
+
+      <div class="parrot-card">
+        <div class="parrot-img-wrap">
+          <img src="https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=500&q=80" alt="Блакитна хвиляста папужка">
+          <span class="parrot-badge">Хлопчик</span>
+        </div>
+        <div class="parrot-info">
+          <h3>Грім</h3>
+          <p class="parrot-breed">Хвилястий папужка, блакитний окрас</p>
+          <div class="parrot-price">850 ₴ <span>/ малятко</span></div>
+          <button class="btn-card" onclick="alert('Дякуємо! Зателефонуйте Віктору: +380 (66) 865 66 81, щоб забронювати Грома 🐤')">Обрати цю папужку</button>
+        </div>
+      </div>
+
+      <div class="parrot-card">
+        <div class="parrot-img-wrap">
+          <img src="https://images.unsplash.com/photo-1556844708-8ebd5d0f50e0?w=500&q=80" alt="Папужка нерозлучник зелено-рожевий">
+          <span class="parrot-badge">Дівчинка</span>
+        </div>
+        <div class="parrot-info">
+          <h3>Ківі</h3>
+          <p class="parrot-breed">Нерозлучник, зелено-рожевий окрас</p>
+          <div class="parrot-price">1150 ₴ <span>/ малятко</span></div>
+          <button class="btn-card" onclick="alert('Дякуємо! Зателефонуйте Віктору: +380 (66) 865 66 81, щоб забронювати Ківі 🐤')">Обрати цю папужку</button>
+        </div>
+      </div>
+
+      <div class="parrot-card">
+        <div class="parrot-img-wrap">
+          <img src="https://images.unsplash.com/photo-1599583863916-7f7e1335c0c5?w=500&q=80" alt="Папужка нерозлучник">
+          <span class="parrot-badge">Хлопчик</span>
+        </div>
+        <div class="parrot-info">
+          <h3>Персик</h3>
+          <p class="parrot-breed">Нерозлучник, оранжево-зелений</p>
+          <div class="parrot-price">1100 ₴ <span>/ малятко</span></div>
+          <button class="btn-card" onclick="alert('Дякуємо! Зателефонуйте Віктору: +380 (66) 865 66 81, щоб забронювати Персика 🐤')">Обрати цю папужку</button>
+        </div>
+      </div>
+
+      <div class="parrot-card">
+        <div class="parrot-img-wrap">
+          <img src="https://images.unsplash.com/photo-1583512603784-a625de9f2d5a?w=500&q=80" alt="Біла хвиляста папужка">
+          <span class="parrot-badge">Дівчинка</span>
+        </div>
+        <div class="parrot-info">
+          <h3>Хмаринка</h3>
+          <p class="parrot-breed">Хвилястий папужка, білий окрас</p>
+          <div class="parrot-price">900 ₴ <span>/ малятко</span></div>
+          <button class="btn-card" onclick="alert('Дякуємо! Зателефонуйте Віктору: +380 (66) 865 66 81, щоб забронювати Хмаринку 🐤')">Обрати цю папужку</button>
+        </div>
+      </div>
+
+      <div class="parrot-card">
+        <div class="parrot-img-wrap">
+          <img src="https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=500&q=80" alt="Зелена хвиляста папужка">
+          <span class="parrot-badge">Хлопчик</span>
+        </div>
+        <div class="parrot-info">
+          <h3>Листочок</h3>
+          <p class="parrot-breed">Хвилястий папужка, зелений окрас</p>
+          <div class="parrot-price">850 ₴ <span>/ малятко</span></div>
+          <button class="btn-card" onclick="alert('Дякуємо! Зателефонуйте Віктору: +380 (66) 865 66 81, щоб забронювати Листочка 🐤')">Обрати цю папужку</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="catalog-more">
+      <a href="tel:+380668656681" class="btn btn-primary">Дивитись усіх 400 папужок 🦜</a>
+    </div>
+  </div>
+</section>
+
+<section class="accessories" id="shop">
+  <div class="container">
+    <span class="eyebrow">Магазин товарів</span>
+    <h2>Все необхідне для вашого пернатого друга</h2>
+    <p class="section-sub">Підготуйте затишний дім для папужки заздалегідь — клітки, корм, поїлки та іграшки завжди в наявності.</p>
+
+    <div class="acc-grid">
+      <div class="acc-card">
+        <div class="acc-icon-wrap"><img src="https://images.unsplash.com/photo-1591608971362-f08b2a75731a?w=400&q=80" alt="Клітка для папужки"></div>
+        <h3>Клітки</h3>
+        <p>Просторі та безпечні, різні розміри</p>
+        <div class="acc-price">від 650 ₴</div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-icon-wrap"><img src="https://images.unsplash.com/photo-1517473442024-4eb27a90d1ed?w=400&q=80" alt="Корм для папужок"></div>
+        <h3>Корм</h3>
+        <p>Збалансовані зернові суміші</p>
+        <div class="acc-price">від 90 ₴</div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-icon-wrap"><img src="https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=400&q=80" alt="Поїлка для папужки"></div>
+        <h3>Поїлки та годівниці</h3>
+        <p>Зручні та практичні для клітки</p>
+        <div class="acc-price">від 75 ₴</div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-icon-wrap"><img src="https://images.unsplash.com/photo-1518912767235-21e4b4d52489?w=400&q=80" alt="Іграшки для папужок"></div>
+        <h3>Іграшки</h3>
+        <p>Гойдалки, дзеркальця, драбинки</p>
+        <div class="acc-price">від 60 ₴</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="delivery" id="delivery">
+  <div class="container">
+    <span class="eyebrow">Доставка та оплата</span>
+    <h2>Заберіть папужку зручним способом</h2>
+    <p class="section-sub">Обирайте: ми привеземо пташку прямо до вашого дому, або ви заїдете до нас на ферму особисто.</p>
+
+    <div class="delivery-grid">
+      <div class="delivery-card">
+        <div class="icon-circle">🚗</div>
+        <h3>Доставка по Дніпру</h3>
+        <p>Привеземо папужку у спеціальному переносному боксі прямо за вашою адресою в будь-який район міста.</p>
+        <span class="price-tag">200 ₴</span>
+      </div>
+      <div class="delivery-card">
+        <div class="icon-circle">📍</div>
+        <h3>Самовивіз з ферми</h3>
+        <p>Приїжджайте особисто, познайомтесь із малятком та оберіть саме того папужку, який сподобається найбільше.</p>
+        <address>м. Дніпро, провулок Танковий 11</address>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="container">
+    <h2>Готові завести нового пухнастого друга?</h2>
+    <p class="section-sub">Зателефонуйте Віктору прямо зараз — він із радістю розповість про кожну папужку та допоможе обрати ту саму, єдину.</p>
+    <a href="tel:+380668656681" class="btn btn-primary">📞 +380 (66) 865 66 81</a>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">🦜 Папужки Віктора</div>
+        <p>Місцева ферма з розведення маленьких домашніх папужок у Дніпрі. З любов'ю до кожної пташки з 2015 року.</p>
+      </div>
+      <div>
+        <h4>Контакти</h4>
+        <p><a href="tel:+380668656681">+380 (66) 865 66 81</a></p>
+        <p>м. Дніпро, провулок Танковий 11</p>
+      </div>
+      <div>
+        <h4>Графік роботи</h4>
+        <p>Пн–Нд: 09:00 — 19:00</p>
+        <p>Без вихідних</p>
+        <p style="margin-top:10px;">Доставка по Дніпру — 200 ₴</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Папужки Віктора. Усі права захищено.
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('active');
+    hamburger.setAttribute('aria-expanded', isOpen);
+  });
+
+  document.querySelectorAll('.mobile-nav a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', false);
+    });
+  });
+</script>
+
+</body>
+</html>
